@@ -1,0 +1,18 @@
+[package]
+name = "flow-wgpu-native"
+version = "0.4.0"
+edition = "2021"
+[dependencies]
+eframe = { version = "=0.31.1", default-features = false, features = ["wgpu", "wayland", "x11", "default_fonts"] }
+bytemuck = { version = "1.21", features = ["derive"] }
+serde_json = "1"
+reqwest = { version = "0.12", default-features = false, features = ["blocking", "json", "rustls-tls", "multipart"] }
+anyhow = "1"
+libc = "0.2"
+uuid = { version = "1", features = ["v4"] }
+image = { version = "0.25", default-features = false, features = ["png", "jpeg", "webp", "gif"] }
+[profile.release]
+lto = "thin"
+
+[dev-dependencies]
+naga = { version = "24", features = ["wgsl-in"] }
